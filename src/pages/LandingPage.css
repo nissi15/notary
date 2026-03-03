@@ -1,0 +1,854 @@
+/* ── RESET ─────────────────────────────────────────── */
+
+
+.ivory-landing-html {
+  scroll-behavior: smooth
+}
+
+.ivory-landing-wrapper {
+  background: #fff;
+  color: #111;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.card {
+  background: #fff;
+  width: 100%;
+  max-width: 1400px;
+  /* Optional slight constraint for extremely wide screens, or 100% */
+  margin: 0 auto;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ── NAV ───────────────────────────────────────────── */
+.ivory-landing-html nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 48px;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.nav-logo {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: #111;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 15px;
+  font-weight: 400;
+  color: #111;
+  text-decoration: none;
+  transition: opacity .2s;
+}
+
+.nav-links a:hover {
+  opacity: .55
+}
+
+.nav-cta {
+  background: #111;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 500;
+  padding: 11px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background .2s;
+  letter-spacing: .01em;
+}
+
+.nav-cta:hover {
+  background: #333
+}
+
+/* ── HERO BODY ─────────────────────────────────────── */
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  position: relative;
+}
+
+/* ── LEFT COLUMN ───────────────────────────────────── */
+.hero-left {
+  padding: 60px 48px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-top {}
+
+/* Grey pill tag — exactly like "Your moments matter" */
+.eyebrow-pill {
+  display: inline-block;
+  background: #E8E8E8;
+  color: #555;
+  font-size: 13.5px;
+  font-weight: 400;
+  padding: 6px 14px;
+  border-radius: 4px;
+  margin-bottom: 28px;
+  letter-spacing: .01em;
+}
+
+.hero-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(40px, 4.5vw, 58px);
+  font-weight: 400;
+  line-height: 1.08;
+  color: #111;
+  margin-bottom: 22px;
+  letter-spacing: -.02em;
+  max-width: 480px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: #555;
+  line-height: 1.65;
+  max-width: 380px;
+  margin-bottom: 36px;
+}
+
+/* Black CTA — exact match to reference */
+.btn-black {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #111;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 14px 26px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  width: fit-content;
+  transition: background .2s, transform .15s;
+  letter-spacing: .01em;
+}
+
+.btn-black:hover {
+  background: #333;
+  transform: translateY(-1px)
+}
+
+.btn-black svg {
+  flex-shrink: 0
+}
+
+/* ── SOCIAL PROOF — stacked avatars ────────────────── */
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatars {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  background: #ddd;
+  margin-left: -10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Instrument Serif', serif;
+  font-size: 14px;
+  color: #555;
+}
+
+.avatar:first-child {
+  margin-left: 0
+}
+
+/* actual mini portraits with CSS */
+.av1 {
+  background: linear-gradient(135deg, #C9B99A, #A0856A)
+}
+
+.av2 {
+  background: linear-gradient(135deg, #8B9DC3, #5B7AB5)
+}
+
+.av3 {
+  background: linear-gradient(135deg, #B5C9A3, #7A9B6B)
+}
+
+.proof-text {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.5;
+}
+
+.proof-text strong {
+  color: #111;
+  font-weight: 500;
+  display: block;
+  font-size: 14px
+}
+
+/* ── RIGHT COLUMN — illustration area ─────────────── */
+.hero-right {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;
+  border-left: 1px solid #f0f0f0;
+}
+
+/* The illustration — pencil-sketch notary objects */
+/* This is where the AI-generated image goes */
+.illustration-area {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* SVG placeholder that mimics the exploded camera style
+   but with notary objects — a wax seal, quill, deed scroll, 
+   and notary stamp exploding/floating */
+.illustration-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 20px;
+}
+
+/* Decorative + crosshair exactly like reference */
+.crosshair {
+  position: absolute;
+  right: 28px;
+  top: 48px;
+  width: 18px;
+  height: 18px;
+  opacity: .25;
+}
+
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  background: #111;
+}
+
+.crosshair::before {
+  width: 1px;
+  height: 100%;
+  left: 50%;
+  top: 0
+}
+
+.crosshair::after {
+  width: 100%;
+  height: 1px;
+  top: 50%;
+  left: 0
+}
+
+/* The main SVG illustration */
+.ivory-landing-html svg.notary-illus {
+  width: 88%;
+  max-width: 460px;
+  height: auto;
+  filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.08));
+}
+
+/* ── GEMINI PROMPT PANEL ───────────────────────────── */
+/* Shown as an overlay tooltip/panel in the right column */
+.prompt-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(250, 250, 248, 0.97);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 32px;
+  z-index: 10;
+  overflow-y: auto;
+}
+
+.prompt-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.prompt-panel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #111;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 4px;
+}
+
+.prompt-panel-sub {
+  font-size: 11.5px;
+  color: #999;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.prompt-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 8px;
+  margin-top: 16px;
+}
+
+.prompt-box {
+  background: #F7F6F2;
+  border: 1px solid #E8E6E0;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #222;
+  font-family: 'Inter', sans-serif;
+  white-space: pre-line;
+  margin-bottom: 4px;
+}
+
+.prompt-box strong {
+  color: #111;
+  font-weight: 600
+}
+
+.prompt-copy-note {
+  font-size: 11px;
+  color: #bbb;
+  text-align: right;
+  margin-top: 4px;
+}
+
+.prompt-toggle {
+  display: none;
+  /* controlled by JS */
+}
+
+/* ── TOGGLE BUTTON ─────────────────────────────────── */
+.toggle-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 20;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 7px 14px;
+  cursor: pointer;
+  letter-spacing: .04em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .2s;
+}
+
+.toggle-btn:hover {
+  background: #333
+}
+
+/* ── BOTTOM SECTION — below hero ──────────────────── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #f0f0f0;
+}
+
+.stat-col {
+  padding: 28px 48px;
+  border-right: 1px solid #f0f0f0;
+}
+
+.stat-col:last-child {
+  border-right: none
+}
+
+.stat-number {
+  font-family: 'Instrument Serif', serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: #111;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #999;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ── FEATURE STRIP ─────────────────────────────────── */
+.features-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 52px 48px;
+  gap: 48px;
+  border-top: 1px solid #f0f0f0;
+  background: #FAFAF8;
+}
+
+.feature-item {}
+
+.feature-icon-box {
+  width: 36px;
+  height: 36px;
+  background: #111;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.feature-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 19px;
+  color: #111;
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+
+.feature-desc {
+  font-size: 13.5px;
+  color: #666;
+  line-height: 1.65;
+  font-weight: 300
+}
+
+/* ── SECOND HERO SECTION ───────────────────────────── */
+.section-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid #f0f0f0;
+  min-height: 480px;
+}
+
+.section-2-left {
+  padding: 64px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid #f0f0f0;
+}
+
+.section-2-right {
+  padding: 64px 48px;
+  background: #F7F6F2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.section-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #111;
+  margin-bottom: 16px;
+  letter-spacing: -.015em;
+}
+
+.section-title em {
+  font-style: italic;
+  color: #888
+}
+
+.section-sub {
+  font-size: 14.5px;
+  color: #666;
+  line-height: 1.7;
+  max-width: 400px;
+  margin-bottom: 32px;
+  font-weight: 300;
+}
+
+/* Case row mock */
+.case-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px
+}
+
+.case-row {
+  background: #fff;
+  border: 1px solid #E8E6E0;
+  border-radius: 9px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.case-row-ref {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  color: #888;
+  width: 76px;
+  flex-shrink: 0;
+}
+
+.case-row-name {
+  font-size: 13px;
+  color: #111;
+  flex: 1;
+  font-weight: 400
+}
+
+.case-row-type {
+  font-size: 11.5px;
+  color: #999;
+  width: 80px;
+  flex-shrink: 0
+}
+
+.case-badge {
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-family: 'Courier New', monospace;
+  flex-shrink: 0;
+}
+
+.signed {
+  background: #E8F5EE;
+  color: #1A6B3C
+}
+
+.review {
+  background: #EEF2FF;
+  color: #3B4CC0
+}
+
+.pending {
+  background: #FEF9E8;
+  color: #8B6914
+}
+
+/* ── PRICING ────────────────────────────────────────── */
+.pricing-section {
+  border-top: 1px solid #f0f0f0;
+  padding: 72px 48px;
+  background: #fff;
+}
+
+.pricing-header {
+  margin-bottom: 48px
+}
+
+.pricing-eyebrow {
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 12px
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.pricing-card {
+  border: 1px solid #E8E6E0;
+  border-radius: 12px;
+  padding: 28px 24px;
+  position: relative;
+  transition: border-color .2s, transform .2s;
+}
+
+.pricing-card:hover {
+  border-color: #bbb;
+  transform: translateY(-2px)
+}
+
+.pricing-card.featured {
+  border-color: #111;
+  background: #111;
+  color: #fff
+}
+
+.pricing-plan {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 12px;
+}
+
+.pricing-card.featured .pricing-plan {
+  color: rgba(255, 255, 255, .5)
+}
+
+.pricing-price {
+  font-family: 'Instrument Serif', serif;
+  font-size: 40px;
+  font-weight: 400;
+  color: #111;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.pricing-card.featured .pricing-price {
+  color: #fff
+}
+
+.pricing-currency {
+  font-size: 14px;
+  color: #888;
+  font-family: 'Inter', sans-serif
+}
+
+.pricing-card.featured .pricing-currency {
+  color: rgba(255, 255, 255, .5)
+}
+
+.pricing-period {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 20px
+}
+
+.pricing-card.featured .pricing-period {
+  color: rgba(255, 255, 255, .4)
+}
+
+.pricing-divider {
+  height: 1px;
+  background: #f0f0f0;
+  margin-bottom: 18px
+}
+
+.pricing-card.featured .pricing-divider {
+  background: rgba(255, 255, 255, .12)
+}
+
+.pricing-feats {
+  list-style: none;
+  margin-bottom: 24px
+}
+
+.pricing-feats li {
+  font-size: 13px;
+  color: #555;
+  padding: 5px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.pricing-card.featured .pricing-feats li {
+  color: rgba(255, 255, 255, .75);
+  border-bottom-color: rgba(255, 255, 255, .08)
+}
+
+.pricing-feats li:last-child {
+  border-bottom: none
+}
+
+.pricing-feats li::before {
+  content: '→';
+  font-size: 10px;
+  color: #aaa;
+  margin-top: 3px;
+  flex-shrink: 0
+}
+
+.pricing-card.featured .pricing-feats li::before {
+  color: rgba(255, 255, 255, .4)
+}
+
+.pricing-feats li.off {
+  opacity: .35
+}
+
+.btn-pricing-dark {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: #111;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 12px;
+  border-radius: 7px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.btn-pricing-dark:hover {
+  background: #333
+}
+
+.btn-pricing-white {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: #fff;
+  color: #111;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 12px;
+  border-radius: 7px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+
+.btn-pricing-white:hover {
+  opacity: .85
+}
+
+.btn-pricing-ghost {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: transparent;
+  color: #111;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 12px;
+  border-radius: 7px;
+  text-decoration: none;
+  border: 1.5px solid #E0DDD8;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.btn-pricing-ghost:hover {
+  background: #f5f5f5
+}
+
+/* ── FINAL CTA STRIP ────────────────────────────────── */
+.cta-strip {
+  background: #111;
+  padding: 72px 48px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 40px;
+}
+
+.cta-strip-left {}
+
+.cta-strip-eyebrow {
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .4);
+  margin-bottom: 12px;
+}
+
+.cta-strip-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(30px, 3.5vw, 44px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #fff;
+  letter-spacing: -.01em;
+}
+
+.cta-strip-title em {
+  font-style: italic;
+  opacity: .65
+}
+
+.cta-strip-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end
+}
+
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: #111;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity .2s, transform .15s;
+}
+
+.btn-white:hover {
+  opacity: .9;
+  transform: translateY(-1px)
+}
+
+.cta-note {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, .35);
+  text-align: right
+}
