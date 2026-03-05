@@ -77,7 +77,7 @@ export function CaseDetail() {
 
         const { error } = await supabase
             .from('cases')
-            .update({ status: targetStatus, updated_at: new Date().toISOString() })
+            .update({ status: targetStatus as any, updated_at: new Date().toISOString() })
             .eq('id', caseData.id);
 
         if (!error) {
