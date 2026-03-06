@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useCases } from '../../hooks/useCases';
 import { useClients } from '../../hooks/useClients';

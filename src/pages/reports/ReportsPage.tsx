@@ -4,10 +4,9 @@ import { formatRWF } from '../../lib/formatters';
 import { SERVICE_LABELS, STATUS_LABELS } from '../../components/cases/CaseStatusBadge';
 import {
     BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
-    PieChart, Pie, Cell, LineChart, Line
+    PieChart, Pie, Cell
 } from 'recharts';
-import { Timestamp } from 'lucide-react';
-import { Download, Calendar, TrendingUp, AlertCircle, Briefcase, FileText } from 'lucide-react';
+import { Download, TrendingUp, AlertCircle, Briefcase, FileText } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const COLORS = ['#1D4ED8', '#0D9488', '#D97706', '#15803D', '#6366F1', '#EC4899', '#8B5CF6', '#14B8A6'];
@@ -19,7 +18,6 @@ export function ReportsPage() {
     const [loading, setLoading] = useState(true);
 
     // Data states
-    const [revenueData, setRevenueData] = useState<any>(null);
     const [caseData, setCaseData] = useState<any[]>([]);
 
     // Calculated stats
@@ -62,13 +60,12 @@ export function ReportsPage() {
                 getCaseSummaryReport(dateFrom, dateTo)
             ]);
 
-            setRevenueData(rev);
             setCaseData(cases);
 
             // Structure data for Recharts
 
             // 1. Monthly Revenue Trend
-            const formattedMonthly = rev.monthlyTrend.map(m => {
+            const formattedMonthly = rev.monthlyTrend.map((m: any) => {
                 const [year, month] = m.month.split('-');
                 const monthName = new Date(parseInt(year), parseInt(month) - 1).toLocaleString('fr', { month: 'short' });
                 return {
@@ -79,17 +76,17 @@ export function ReportsPage() {
             setMonthlyData(formattedMonthly);
 
             // 2. Revenue by Service
-            const formattedService = rev.byServiceType.map(s => ({
-                name: SERVICE_LABELS[s.service_type] || s.service_type,
+            const formattedService = rev.byServiceType.map((s: any) => ({
+                name: SERVICE_LABELS[s.service_type as keyof typeof SERVICE_LABELS] || s.service_type,
                 value: s.total
-            })).sort((a, b) => b.value - a.value); // Sort descending
+            })).sort((a: any, b: any) => b.value - a.value); // Sort descending
             setServiceData(formattedService);
 
             // 3. Cases by Status
             const statusCounts: Record<string, number> = {};
             let active = 0, completed = 0;
 
-            cases.forEach(c => {
+            cases.forEach((c: any) => {
                 const label = STATUS_LABELS[c.status as keyof typeof STATUS_LABELS] || c.status;
                 statusCounts[label] = (statusCounts[label] || 0) + 1;
 
@@ -182,8 +179,8 @@ export function ReportsPage() {
                                 key={period.id}
                                 onClick={() => setDateRange(period.id)}
                                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${dateRange === period.id
-                                        ? 'bg-[var(--blue)] text-white shadow'
-                                        : 'text-gray-600 hover:bg-gray-100'
+                                    ? 'bg-[var(--blue)] text-white shadow'
+                                    : 'text-gray-600 hover:bg-gray-100'
                                     }`}
                             >
                                 {period.label}
@@ -280,7 +277,7 @@ export function ReportsPage() {
                                                 paddingAngle={2}
                                                 dataKey="value"
                                             >
-                                                {serviceData.map((entry, index) => (
+                                                {serviceData.map((_, index) => (
                                                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                                                 ))}
                                             </Pie>
