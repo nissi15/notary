@@ -23,7 +23,7 @@ export function Login() {
         });
 
         if (authError) {
-            setError(authError.message);
+            setError('Invalid email or password.');
             setLoading(false);
         } else {
             await fetchSession();

@@ -71,16 +71,24 @@ export function BillingOverview() {
 
     const exportCSV = () => {
         if (!filtered.length) return;
+        // Sanitize cell value to prevent CSV injection (formulas starting with =, +, -, @, tab, CR)
+        const sanitizeCSV = (val: string) => {
+            const escaped = val.replace(/"/g, '""');
+            if (/^[=+\-@\t\r]/.test(escaped)) {
+                return `"'${escaped}"`;
+            }
+            return `"${escaped}"`;
+        };
         const headers = ['Reference', 'Client', 'Service', 'Amount (RWF)', 'Status', 'Method', 'Payment Ref', 'Date'];
         const rows = filtered.map((f) => [
-            f.cases?.reference ?? '',
-            `"${(f.cases?.clients?.full_name ?? '').replace(/"/g, '""')}"`,
-            SERVICE_LABELS[f.cases?.service_type ?? ''] ?? f.cases?.service_type ?? '',
+            sanitizeCSV(f.cases?.reference ?? ''),
+            sanitizeCSV(f.cases?.clients?.full_name ?? ''),
+            sanitizeCSV(SERVICE_LABELS[f.cases?.service_type ?? ''] ?? f.cases?.service_type ?? ''),
             String(f.total_amount),
             f.paid ? 'Paid' : 'Unpaid',
-            f.payment_method?.replace('_', ' ') ?? '',
-            f.payment_ref ?? '',
-            formatDate(f.created_at),
+            sanitizeCSV(f.payment_method?.replace('_', ' ') ?? ''),
+            sanitizeCSV(f.payment_ref ?? ''),
+            sanitizeCSV(formatDate(f.created_at)),
         ]);
         const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

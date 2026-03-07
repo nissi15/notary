@@ -22,6 +22,13 @@ export function Register() {
         setError('');
         setLoading(true);
 
+        // Validate password length
+        if (formData.password.length < 8) {
+            setError('Password must be at least 8 characters.');
+            setLoading(false);
+            return;
+        }
+
         // 1. Create auth user
         const { data: authData, error: authError } = await supabase.auth.signUp({
             email: formData.email,

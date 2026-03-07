@@ -111,6 +111,18 @@ export function CaseDetail() {
         const file = e.target.files?.[0];
         if (!file || !notary || !caseData) return;
 
+        const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+        if (file.size > MAX_FILE_SIZE) {
+            alert('File size must be under 10 MB.');
+            return;
+        }
+
+        const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+        if (!allowedTypes.includes(file.type)) {
+            alert('Only PDF, JPEG, PNG, and DOCX files are allowed.');
+            return;
+        }
+
         const filePath = `${notary.id}/${caseData.id}/${Date.now()}_${file.name}`;
         const { error: uploadError } = await supabase.storage.from('documents').upload(filePath, file);
         if (uploadError) { alert(uploadError.message); return; }
