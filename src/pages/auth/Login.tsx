@@ -3,6 +3,7 @@ import { supabase } from '../../lib/supabase';
 import { useAuthStore } from '../../stores/authStore';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { validateEmail } from '../../lib/validators';
 
 export function Login() {
     const [email, setEmail] = useState('');
@@ -15,10 +16,17 @@ export function Login() {
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
         setError('');
+
+        // Client-side validation
+        const emailCheck = validateEmail(email);
+        if (!emailCheck.valid) { setError(emailCheck.error!); return; }
+
+        if (!password) { setError('Password is required.'); return; }
+
         setLoading(true);
 
         const { error: authError } = await supabase.auth.signInWithPassword({
-            email,
+            email: email.trim(),
             password,
         });
 

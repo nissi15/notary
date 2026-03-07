@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { validateEmail, validatePassword, validateLicenseNumber, validateRequired } from '../../lib/validators';
 
 export function Register() {
     const [formData, setFormData] = useState({
@@ -20,11 +21,38 @@ export function Register() {
     const handleRegister = async (e: React.FormEvent) => {
         e.preventDefault();
         setError('');
+
+        // Client-side validation
+        const nameCheck = validateRequired(formData.fullName, 'Full Name');
+        if (!nameCheck.valid) { setError(nameCheck.error!); return; }
+
+        const officeCheck = validateRequired(formData.officeName, 'Office Name');
+        if (!officeCheck.valid) { setError(officeCheck.error!); return; }
+
+        const licenseCheck = validateLicenseNumber(formData.licenseNumber);
+        if (!licenseCheck.valid) { setError(licenseCheck.error!); return; }
+
+        const emailCheck = validateEmail(formData.email);
+        if (!emailCheck.valid) { setError(emailCheck.error!); return; }
+
+        const passwordCheck = validatePassword(formData.password);
+        if (!passwordCheck.valid) { setError(passwordCheck.error!); return; }
+
         setLoading(true);
+
+        // Trim all inputs before sending
+        const trimmed = {
+            email: formData.email.trim(),
+            fullName: formData.fullName.trim(),
+            officeName: formData.officeName.trim(),
+            licenseNumber: formData.licenseNumber.trim(),
+            phone: formData.phone.trim(),
+            type: formData.type,
+        };
 
         // 1. Create auth user
         const { data: authData, error: authError } = await supabase.auth.signUp({
-            email: formData.email,
+            email: trimmed.email,
             password: formData.password,
         });
 
@@ -36,11 +64,11 @@ export function Register() {
             .from('notaries')
             .insert({
                 owner_id: authData.user.id,
-                office_name: formData.officeName,
-                notary_name: formData.fullName,
-                license_number: formData.licenseNumber,
-                type: formData.type as 'public' | 'private',
-                phone: formData.phone || null,
+                office_name: trimmed.officeName,
+                notary_name: trimmed.fullName,
+                license_number: trimmed.licenseNumber,
+                type: trimmed.type as 'public' | 'private',
+                phone: trimmed.phone || null,
             })
             .select()
             .single();
@@ -53,9 +81,9 @@ export function Register() {
             .insert({
                 id: authData.user.id,
                 notary_id: notaryData.id,
-                full_name: formData.fullName,
+                full_name: trimmed.fullName,
                 role: 'notary',
-                phone: formData.phone || null,
+                phone: trimmed.phone || null,
             });
 
         if (profileError) { setError(profileError.message); setLoading(false); return; }
@@ -122,7 +150,10 @@ export function Register() {
                             <h3 className="text-xs font-bold uppercase text-gray-400 tracking-widest mb-4">Account Credentials</h3>
                             <div className="grid grid-cols-1 gap-y-4 gap-x-4 sm:grid-cols-2">
                                 <Field label="Email Address *" type="email" value={formData.email} onChange={(v) => update('email', v)} required placeholder="you@office.com" />
-                                <Field label="Password *" type="password" value={formData.password} onChange={(v) => update('password', v)} required placeholder="••••••••" />
+                                <div>
+                                    <Field label="Password *" type="password" value={formData.password} onChange={(v) => update('password', v)} required placeholder="••••••••" />
+                                    <p className="text-xs text-gray-400 mt-1">Min. 8 chars, uppercase, lowercase, and number</p>
+                                </div>
                             </div>
                         </div>
 
