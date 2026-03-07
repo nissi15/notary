@@ -20,10 +20,9 @@ export function LandingPage() {
   <nav>
     <Link to="/" className="nav-logo">Notare</Link>
     <ul className="nav-links">
-      <li><Link to="/" onClick={(e) => Object.keys(e).length }>Product</Link></li>
-      <li><Link to="/" onClick={(e) => Object.keys(e).length }>Features</Link></li>
-      <li><Link to="/" onClick={(e) => Object.keys(e).length }>Pricing</Link></li>
-      <li><Link to="/" onClick={(e) => Object.keys(e).length }>Testimonials</Link></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><Link to="/login" className="nav-login">Log In</Link></li>
     </ul>
     <Link to="/register" className="nav-cta">Get Started Free</Link>
   </nav>
@@ -100,7 +99,7 @@ export function LandingPage() {
   </div>
 
   {/* ── FEATURES ───────────────────────────────────── */}
-  <div className="features-strip">
+  <div id="features" className="features-strip">
     <div className="feature-item">
       <div className="feature-icon-box">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -184,7 +183,7 @@ export function LandingPage() {
   </div>
 
   {/* ── PRICING ────────────────────────────────────── */}
-  <div className="pricing-section">
+  <div id="pricing" className="pricing-section">
     <div className="pricing-header">
       <div className="pricing-eyebrow">Pricing</div>
       <h2 className="section-title" style={{ maxWidth: '400px' }}>Simple pricing.<br /><em>Billed in RWF.</em></h2>
