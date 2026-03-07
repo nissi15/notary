@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 export function Register() {
+    const { t } = useTranslation();
     const [formData, setFormData] = useState({
         email: '',
         password: '',
@@ -24,7 +26,7 @@ export function Register() {
 
         // Validate password length
         if (formData.password.length < 8) {
-            setError('Password must be at least 8 characters.');
+            setError(t('auth.passwordMin'));
             setLoading(false);
             return;
         }
@@ -81,10 +83,10 @@ export function Register() {
                 className="w-full max-w-2xl mx-auto"
             >
                 <h2 className="text-center text-4xl font-black tracking-tight text-[var(--navy)]">
-                    NOTARE
+                    {t('app.name')}
                 </h2>
                 <p className="mt-2 text-center text-sm text-gray-500">
-                    Create your digital notary office
+                    {t('auth.registerTitle')}
                 </p>
             </motion.div>
 
@@ -103,21 +105,21 @@ export function Register() {
                         )}
 
                         <div>
-                            <h3 className="text-xs font-bold uppercase text-gray-400 tracking-widest mb-4">Notary Information</h3>
+                            <h3 className="text-xs font-bold uppercase text-gray-400 tracking-widest mb-4">{t('auth.notaryInfo')}</h3>
                             <div className="grid grid-cols-1 gap-y-4 gap-x-4 sm:grid-cols-2">
-                                <Field label="Full Name *" value={formData.fullName} onChange={(v) => update('fullName', v)} required />
-                                <Field label="Office Name *" value={formData.officeName} onChange={(v) => update('officeName', v)} required />
-                                <Field label="License Number *" value={formData.licenseNumber} onChange={(v) => update('licenseNumber', v)} required />
-                                <Field label="Phone" value={formData.phone} onChange={(v) => update('phone', v)} />
+                                <Field label={`${t('auth.fullName')} *`} value={formData.fullName} onChange={(v) => update('fullName', v)} required />
+                                <Field label={`${t('auth.officeName')} *`} value={formData.officeName} onChange={(v) => update('officeName', v)} required />
+                                <Field label={`${t('auth.licenseNumber')} *`} value={formData.licenseNumber} onChange={(v) => update('licenseNumber', v)} required />
+                                <Field label={t('auth.phone')} value={formData.phone} onChange={(v) => update('phone', v)} />
                                 <div className="sm:col-span-2">
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Notary Type</label>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">{t('auth.notaryType')}</label>
                                     <select
                                         className="block w-full rounded-lg border-gray-200 shadow-sm p-2.5 border text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-shadow"
                                         value={formData.type}
                                         onChange={(e) => update('type', e.target.value)}
                                     >
-                                        <option value="public">Public</option>
-                                        <option value="private">Private</option>
+                                        <option value="public">{t('auth.public')}</option>
+                                        <option value="private">{t('auth.private')}</option>
                                     </select>
                                 </div>
                             </div>
@@ -126,10 +128,10 @@ export function Register() {
                         <hr className="my-6 border-gray-100" />
 
                         <div>
-                            <h3 className="text-xs font-bold uppercase text-gray-400 tracking-widest mb-4">Account Credentials</h3>
+                            <h3 className="text-xs font-bold uppercase text-gray-400 tracking-widest mb-4">{t('auth.accountCredentials')}</h3>
                             <div className="grid grid-cols-1 gap-y-4 gap-x-4 sm:grid-cols-2">
-                                <Field label="Email Address *" type="email" value={formData.email} onChange={(v) => update('email', v)} required placeholder="you@office.com" />
-                                <Field label="Password *" type="password" value={formData.password} onChange={(v) => update('password', v)} required placeholder="••••••••" />
+                                <Field label={`${t('auth.emailAddress')} *`} type="email" value={formData.email} onChange={(v) => update('email', v)} required placeholder={t('auth.emailPlaceholder')} />
+                                <Field label={`${t('auth.password')} *`} type="password" value={formData.password} onChange={(v) => update('password', v)} required placeholder={t('auth.passwordPlaceholder')} />
                             </div>
                         </div>
 
@@ -141,13 +143,13 @@ export function Register() {
                                 whileTap={{ scale: 0.99 }}
                                 className="flex w-full justify-center rounded-lg bg-[var(--blue)] py-3 px-4 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 disabled:opacity-50 transition-colors"
                             >
-                                {loading ? 'Creating account...' : 'Create Account'}
+                                {loading ? t('auth.creatingAccount') : t('auth.createAccountBtn')}
                             </motion.button>
                         </div>
 
                         <div className="text-sm text-center pt-4">
                             <Link to="/login" className="text-blue-600 hover:text-blue-500 font-medium">
-                                ← Already have an account? Sign in
+                                {t('auth.alreadyHaveAccount')}
                             </Link>
                         </div>
                     </form>

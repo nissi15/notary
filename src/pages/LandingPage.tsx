@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import './LandingPage.css';
 
 export function LandingPage() {
+    const { t } = useTranslation();
     useEffect(() => {
         document.body.style.background = '#F5F5F0';
         return () => {
@@ -20,11 +22,11 @@ export function LandingPage() {
   <nav aria-label="Main navigation">
     <Link to="/" className="nav-logo" aria-label="Notare home">Notare</Link>
     <ul className="nav-links" role="list">
-      <li><a href="#features">Features</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><Link to="/login" className="nav-login">Log In</Link></li>
+      <li><a href="#features">{t('landing.features')}</a></li>
+      <li><a href="#pricing">{t('landing.pricing')}</a></li>
+      <li><Link to="/login" className="nav-login">{t('landing.logIn')}</Link></li>
     </ul>
-    <Link to="/register" className="nav-cta">Get Started Free</Link>
+    <Link to="/register" className="nav-cta">{t('landing.getStartedFree')}</Link>
   </nav>
 
   {/* ── HERO ─────────────────────────────────────── */}
@@ -33,20 +35,20 @@ export function LandingPage() {
     {/* LEFT */}
     <div className="hero-left">
       <div className="hero-top">
-        <div className="eyebrow-pill">Your documents, finally in order</div>
+        <div className="eyebrow-pill">{t('landing.eyebrow')}</div>
 
         <h1 className="hero-title">
-          Every Deed.<br />
-          Every Client.<br />
-          One Platform.
+          {t('landing.heroTitle1')}<br />
+          {t('landing.heroTitle2')}<br />
+          {t('landing.heroTitle3')}
         </h1>
 
         <p className="hero-sub">
-          Notare replaces paper registers with a secure, cloud-based practice management system built for Rwandan notaries.
+          {t('landing.heroSub')}
         </p>
 
         <Link to="/register" className="btn-black">
-          Start Your Office Free
+          {t('landing.startOffice')}
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
             <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
@@ -60,8 +62,8 @@ export function LandingPage() {
           <div className="avatar av3">A</div>
         </div>
         <div className="proof-text">
-          <strong>Trusted by 50+ notaries</strong>
-          Across Kigali, Musanze &amp; Butare
+          <strong>{t('landing.proofNotaries')}</strong>
+          {t('landing.proofJoined')}
         </div>
       </div>
     </div>
@@ -85,16 +87,16 @@ export function LandingPage() {
   {/* ── STATS ──────────────────────────────────────── */}
   <section className="stats-row" aria-label="Statistics">
     <div className="stat-col">
-      <div className="stat-number">995+</div>
-      <div className="stat-label">Notaries in Rwanda</div>
+      <div className="stat-number">{t('landing.stat1')}</div>
+      <div className="stat-label">{t('landing.stat1Label')}</div>
     </div>
     <div className="stat-col">
-      <div className="stat-number">0</div>
-      <div className="stat-label">Local software existed before</div>
+      <div className="stat-number">{t('landing.stat2')}</div>
+      <div className="stat-label">{t('landing.stat2Label')}</div>
     </div>
     <div className="stat-col">
-      <div className="stat-number">2023</div>
-      <div className="stat-label">Law permitting digital notary</div>
+      <div className="stat-number">{t('landing.stat3')}</div>
+      <div className="stat-label">{t('landing.stat3Label')}</div>
     </div>
   </section>
 
@@ -108,8 +110,8 @@ export function LandingPage() {
           <line x1="5" y1="10" x2="10" y2="10" stroke="white" strokeWidth="1.2"/>
         </svg>
       </div>
-      <div className="feature-title">Case Management</div>
-      <p className="feature-desc">Full lifecycle tracking — New to Archived. Checklists enforced per deed type. Immutable audit trail for MINIJUST.</p>
+      <div className="feature-title">{t('landing.featureCaseMgmt')}</div>
+      <p className="feature-desc">{t('landing.featureCaseDesc')}</p>
     </div>
     <div className="feature-item">
       <div className="feature-icon-box">
@@ -118,8 +120,8 @@ export function LandingPage() {
           <path d="M10 4L10 8L14 8" stroke="white" strokeWidth="1.2"/>
         </svg>
       </div>
-      <div className="feature-title">8 Legal Templates</div>
-      <p className="feature-desc">Acte de vente, procuration, affidavit, testament — auto-filled from case data, exported as PDF with notarial reference.</p>
+      <div className="feature-title">{t('landing.featureTemplates')}</div>
+      <p className="feature-desc">{t('landing.featureTemplatesDesc')}</p>
     </div>
     <div className="feature-item">
       <div className="feature-icon-box">
@@ -128,23 +130,22 @@ export function LandingPage() {
           <path d="M9 6V9L11 11" stroke="white" strokeWidth="1.3" strokeLinecap="round"/>
         </svg>
       </div>
-      <div className="feature-title">Automatic Fee Calculation</div>
-      <p className="feature-desc">Presidential Order fee schedule hardcoded. 30% private notary premium applied automatically. Invoice in RWF instantly.</p>
+      <div className="feature-title">{t('landing.featureFees')}</div>
+      <p className="feature-desc">{t('landing.featureFeesDesc')}</p>
     </div>
   </section>
 
   {/* ── SECTION 2 ───────────────────────────────────── */}
   <section className="section-2" aria-label="Case management overview">
     <div className="section-2-left">
-      <div className="eyebrow-pill" style={{ width: 'fit-content' }}>Your entire caseload. One view.</div>
+      <div className="eyebrow-pill" style={{ width: 'fit-content' }}>{t('landing.caseloadEyebrow')}</div>
       <h2 className="section-title">
-        One engine.<br />
-        Every case.<br />
-        <em>Zero paper.</em>
+        {t('landing.caseloadTitle1')}<br />
+        <em>{t('landing.caseloadTitle2')}</em>
       </h2>
-      <p className="section-sub">Every deed, every client, every payment — tracked automatically. When MINIJUST audits you, export your full log in two clicks.</p>
+      <p className="section-sub">{t('landing.caseloadSub')}</p>
       <Link to="/register" className="btn-black">
-        Open Your First Case
+        {t('landing.tryItNow')}
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
           <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
@@ -185,14 +186,14 @@ export function LandingPage() {
   {/* ── PRICING ────────────────────────────────────── */}
   <section id="pricing" className="pricing-section" aria-label="Pricing">
     <div className="pricing-header">
-      <div className="pricing-eyebrow">Pricing</div>
-      <h2 className="section-title" style={{ maxWidth: '400px' }}>Simple pricing.<br /><em>Billed in RWF.</em></h2>
+      <div className="pricing-eyebrow">{t('landing.pricing')}</div>
+      <h2 className="section-title" style={{ maxWidth: '400px' }}>{t('landing.pricingTitle')}<br /><em>{t('landing.pricingBilled')}</em></h2>
     </div>
     <div className="pricing-grid">
       <div className="pricing-card">
-        <div className="pricing-plan">Starter</div>
+        <div className="pricing-plan">{t('landing.starter')}</div>
         <div className="pricing-price"><span className="pricing-currency">RWF </span>25,000</div>
-        <div className="pricing-period">per month</div>
+        <div className="pricing-period">{t('landing.perMonth')}</div>
         <div className="pricing-divider"></div>
         <ul className="pricing-feats">
           <li>1 user (notary)</li>
@@ -202,13 +203,13 @@ export function LandingPage() {
           <li className="off">Clerk accounts</li>
           <li className="off">Advanced reports</li>
         </ul>
-        <Link to="/register" className="btn-pricing-ghost">Get Started Free</Link>
+        <Link to="/register" className="btn-pricing-ghost">{t('landing.getStartedFree')}</Link>
       </div>
 
       <div className="pricing-card featured">
-        <div className="pricing-plan">Professional</div>
+        <div className="pricing-plan">{t('landing.professional')}</div>
         <div className="pricing-price"><span className="pricing-currency" style={{ color: 'rgba(255,255,255,.5)' }}>RWF </span>75,000</div>
-        <div className="pricing-period">per month</div>
+        <div className="pricing-period">{t('landing.perMonth')}</div>
         <div className="pricing-divider"></div>
         <ul className="pricing-feats">
           <li>3 users (notary + clerks)</li>
@@ -218,13 +219,13 @@ export function LandingPage() {
           <li>Auto fee calculation</li>
           <li>CSV / PDF reports</li>
         </ul>
-        <Link to="/register" className="btn-pricing-white">Start Now</Link>
+        <Link to="/register" className="btn-pricing-white">{t('landing.startNow')}</Link>
       </div>
 
       <div className="pricing-card">
-        <div className="pricing-plan">Firm</div>
+        <div className="pricing-plan">{t('landing.firm')}</div>
         <div className="pricing-price"><span className="pricing-currency">RWF </span>200,000</div>
-        <div className="pricing-period">per month</div>
+        <div className="pricing-period">{t('landing.perMonth')}</div>
         <div className="pricing-divider"></div>
         <ul className="pricing-feats">
           <li>10 users</li>
@@ -234,7 +235,7 @@ export function LandingPage() {
           <li>API access</li>
           <li>Priority support</li>
         </ul>
-        <Link to="/register" className="btn-pricing-ghost">Contact Us</Link>
+        <Link to="/register" className="btn-pricing-ghost">{t('landing.contactUs')}</Link>
       </div>
     </div>
   </section>
@@ -242,20 +243,20 @@ export function LandingPage() {
   {/* ── FINAL CTA ───────────────────────────────────── */}
   <section className="cta-strip" aria-label="Call to action">
     <div className="cta-strip-left">
-      <div className="cta-strip-eyebrow">Ready to go paperless</div>
+      <div className="cta-strip-eyebrow">{t('landing.readyPaperless')}</div>
       <div className="cta-strip-title">
-        Leave the register behind.<br />
-        <em>Keep full control.</em>
+        {t('landing.ctaTitle1')}<br />
+        <em>{t('landing.ctaTitle2')}</em>
       </div>
     </div>
     <div className="cta-strip-right">
       <Link to="/register" className="btn-white">
-        Create Your Free Office
+        {t('landing.createFreeOffice')}
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
           <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </Link>
-      <span className="cta-note">30-day free trial · No credit card · Data hosted in Rwanda</span>
+      <span className="cta-note">{t('landing.ctaNote')}</span>
     </div>
   </section>
 
