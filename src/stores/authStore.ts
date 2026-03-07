@@ -47,27 +47,32 @@ export const useAuthStore = create<AuthState>((set) => ({
     fetchSession: async () => {
         set({ isLoading: true });
         try {
-            const sessionObj = { user: { id: '5a61eef6-6d60-4c2d-9af2-94f4c8e70b3e', email: 'kagabo@notare.rw' } };
-            set({ user: sessionObj.user });
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session?.user) {
+                set({ user: null, profile: null, notary: null });
+                return;
+            }
+
+            set({ user: session.user });
 
             const { data: rawProfile } = await supabase
                 .from('profiles')
                 .select('*')
-                .eq('id', sessionObj.user.id)
+                .eq('id', session.user.id)
                 .single();
 
-            const profile = rawProfile as any;
+            const profile = rawProfile as Profile | null;
 
             if (profile) {
                 set({ profile });
-                if (profile?.notary_id) {
+                if (profile.notary_id) {
                     const { data: rawNotary } = await supabase
                         .from('notaries')
                         .select('*')
                         .eq('id', profile.notary_id)
                         .single();
                     if (rawNotary) {
-                        set({ notary: rawNotary as any });
+                        set({ notary: rawNotary as Notary });
                     }
                 }
             }

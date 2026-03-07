@@ -1,8 +1,8 @@
 /* ── RESET ─────────────────────────────────────────── */
 
 
-.ivory-landing-html {
-  scroll-behavior: smooth
+.ivory-landing-wrapper {
+  scroll-behavior: smooth;
 }
 
 .ivory-landing-wrapper {
@@ -31,7 +31,7 @@
 }
 
 /* ── NAV ───────────────────────────────────────────── */
-.ivory-landing-html nav {
+.ivory-landing-wrapper nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -81,6 +81,18 @@
 
 .nav-cta:hover {
   background: #333
+}
+
+.nav-login {
+  font-size: 15px;
+  font-weight: 500;
+  color: #111;
+  text-decoration: none;
+  transition: opacity .2s;
+}
+
+.nav-login:hover {
+  opacity: .55;
 }
 
 /* ── HERO BODY ─────────────────────────────────────── */
@@ -289,7 +301,7 @@
 }
 
 /* The main SVG illustration */
-.ivory-landing-html svg.notary-illus {
+.ivory-landing-wrapper svg.notary-illus {
   width: 88%;
   max-width: 460px;
   height: auto;
