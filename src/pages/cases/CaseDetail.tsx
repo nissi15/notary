@@ -397,13 +397,14 @@ export function CaseDetail() {
                                                 <td className="px-4 py-3.5 text-sm text-gray-500">{doc.file_size ? `${(doc.file_size / 1024).toFixed(1)}KB` : '—'}</td>
                                                 <td className="px-4 py-3.5 text-sm text-gray-500">{formatDate(doc.created_at)}</td>
                                                 <td className="px-4 py-3.5 flex gap-2">
-                                                    <button className="text-gray-400 hover:text-blue-600 transition-colors" title="Download"><Download size={16} /></button>
+                                                    <button className="text-gray-400 hover:text-blue-600 transition-colors" title="Download" aria-label="Download document"><Download size={16} /></button>
                                                     {isNotary && (
                                                         <>
                                                             <button
                                                                 onClick={() => toggleDocumentFinal(doc.id, doc.is_final)}
                                                                 className={`transition-colors ${doc.is_final ? 'text-blue-600' : 'text-gray-400 hover:text-blue-600'}`}
                                                                 title={doc.is_final ? "Mark as draft" : "Mark as final"}
+                                                                aria-label={doc.is_final ? "Mark as draft" : "Mark as final"}
                                                             >
                                                                 <CheckSquare size={16} />
                                                             </button>
@@ -412,11 +413,12 @@ export function CaseDetail() {
                                                                     onClick={() => markDocumentSigned(doc.id)}
                                                                     className="text-gray-400 hover:text-green-600 transition-colors"
                                                                     title="Mark as signed"
+                                                                    aria-label="Mark as signed"
                                                                 >
                                                                     <FileText size={16} />
                                                                 </button>
                                                             )}
-                                                            <button className="text-gray-400 hover:text-red-600 transition-colors" title="Delete"><Trash2 size={16} /></button>
+                                                            <button className="text-gray-400 hover:text-red-600 transition-colors" title="Delete" aria-label="Delete document"><Trash2 size={16} /></button>
                                                         </>
                                                     )}
                                                 </td>

@@ -17,9 +17,9 @@ export function LandingPage() {
 <div className="card">
 
   {/* ── NAV ──────────────────────────────────────── */}
-  <nav>
-    <Link to="/" className="nav-logo">Notare</Link>
-    <ul className="nav-links">
+  <nav aria-label="Main navigation">
+    <Link to="/" className="nav-logo" aria-label="Notare home">Notare</Link>
+    <ul className="nav-links" role="list">
       <li><a href="#features">Features</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><Link to="/login" className="nav-login">Log In</Link></li>
@@ -28,7 +28,7 @@ export function LandingPage() {
   </nav>
 
   {/* ── HERO ─────────────────────────────────────── */}
-  <div className="hero">
+  <section className="hero" aria-label="Hero">
 
     {/* LEFT */}
     <div className="hero-left">
@@ -80,10 +80,10 @@ export function LandingPage() {
       />
 
     </div>{/* /hero-right */}
-  </div>{/* /hero */}
+  </section>{/* /hero */}
 
   {/* ── STATS ──────────────────────────────────────── */}
-  <div className="stats-row">
+  <section className="stats-row" aria-label="Statistics">
     <div className="stat-col">
       <div className="stat-number">995+</div>
       <div className="stat-label">Notaries in Rwanda</div>
@@ -96,10 +96,10 @@ export function LandingPage() {
       <div className="stat-number">2023</div>
       <div className="stat-label">Law permitting digital notary</div>
     </div>
-  </div>
+  </section>
 
   {/* ── FEATURES ───────────────────────────────────── */}
-  <div id="features" className="features-strip">
+  <section id="features" className="features-strip" aria-label="Features">
     <div className="feature-item">
       <div className="feature-icon-box">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -131,10 +131,10 @@ export function LandingPage() {
       <div className="feature-title">Automatic Fee Calculation</div>
       <p className="feature-desc">Presidential Order fee schedule hardcoded. 30% private notary premium applied automatically. Invoice in RWF instantly.</p>
     </div>
-  </div>
+  </section>
 
   {/* ── SECTION 2 ───────────────────────────────────── */}
-  <div className="section-2">
+  <section className="section-2" aria-label="Case management overview">
     <div className="section-2-left">
       <div className="eyebrow-pill" style={{ width: 'fit-content' }}>Your entire caseload. One view.</div>
       <h2 className="section-title">
@@ -180,10 +180,10 @@ export function LandingPage() {
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   {/* ── PRICING ────────────────────────────────────── */}
-  <div id="pricing" className="pricing-section">
+  <section id="pricing" className="pricing-section" aria-label="Pricing">
     <div className="pricing-header">
       <div className="pricing-eyebrow">Pricing</div>
       <h2 className="section-title" style={{ maxWidth: '400px' }}>Simple pricing.<br /><em>Billed in RWF.</em></h2>
@@ -237,10 +237,10 @@ export function LandingPage() {
         <Link to="/register" className="btn-pricing-ghost">Contact Us</Link>
       </div>
     </div>
-  </div>
+  </section>
 
   {/* ── FINAL CTA ───────────────────────────────────── */}
-  <div className="cta-strip">
+  <section className="cta-strip" aria-label="Call to action">
     <div className="cta-strip-left">
       <div className="cta-strip-eyebrow">Ready to go paperless</div>
       <div className="cta-strip-title">
@@ -257,7 +257,7 @@ export function LandingPage() {
       </Link>
       <span className="cta-note">30-day free trial · No credit card · Data hosted in Rwanda</span>
     </div>
-  </div>
+  </section>
 
 </div>{/* /card */}
 
