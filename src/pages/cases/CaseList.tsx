@@ -3,6 +3,7 @@ import { useCases } from '../../hooks/useCases';
 import { Link, useNavigate } from 'react-router-dom';
 import { Plus, Search, FolderOpen, AlertCircle, ChevronRight, Briefcase, Download } from 'lucide-react';
 import { formatDate } from '../../lib/formatters';
+import { TableSkeleton } from '../../components/ui/Skeleton';
 import { CaseStatusBadge, SERVICE_LABELS } from '../../components/cases/CaseStatusBadge';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
@@ -137,10 +138,8 @@ export function CaseList() {
 
             {/* Table */}
             {loading ? (
-                <div className="text-center py-24 text-gray-500 flex flex-col items-center">
-                    <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-                        className="w-10 h-10 border-4 border-blue-100 border-t-blue-600 rounded-full mb-4 shadow-sm" />
-                    Fetching records...
+                <div className="bg-white rounded-xl border p-6">
+                    <TableSkeleton rows={6} cols={5} />
                 </div>
             ) : filtered.length === 0 ? (
                 <motion.div
