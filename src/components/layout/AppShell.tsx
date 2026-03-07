@@ -35,10 +35,11 @@ export function AppShell() {
 
             {/* Sidebar */}
             <AnimatePresence>
-                {(mobileOpen || true) && (
+                {(mobileOpen || typeof window === 'undefined' || window.innerWidth >= 1024) && (
                     <motion.aside
                         initial={{ x: -280 }}
                         animate={{ x: 0 }}
+                        exit={{ x: -280 }}
                         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                         className={cn(
                             "w-64 bg-white border-r border-[#E5E7EB] text-gray-800 flex flex-col flex-shrink-0 fixed lg:relative h-screen z-40 shadow-sm",

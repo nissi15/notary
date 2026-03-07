@@ -66,7 +66,7 @@ export function CaseList() {
     };
 
     return (
-        <div className="p-8 max-w-7xl mx-auto">
+        <div className="p-4 sm:p-8 max-w-7xl mx-auto">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4 }}>
@@ -162,8 +162,8 @@ export function CaseList() {
                 </motion.div>
             ) : (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}>
-                    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-                        <table className="w-full">
+                    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-x-auto">
+                        <table className="w-full min-w-[700px]">
                             <thead>
                                 <tr className="border-b border-gray-100 bg-gray-50/50">
                                     <th className="text-left text-xs font-bold uppercase text-gray-400 px-6 py-4 tracking-wider">Case Details</th>

@@ -192,7 +192,7 @@ export function CaseDetail() {
     const checklistDone = checklist.filter((i: any) => i.checked).length;
 
     return (
-        <div className="p-8">
+        <div className="p-4 sm:p-8">
             <button onClick={() => navigate('/cases')} className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 mb-4 transition-colors">
                 <ArrowLeft size={16} /> Back to cases
             </button>
@@ -278,7 +278,7 @@ export function CaseDetail() {
                         <motion.div whileHover={{ y: -2 }} className="bg-white rounded-xl border p-5 hover:shadow-md transition-shadow">
                             <h3 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-1.5"><User size={16} /> Client</h3>
                             {client && (
-                                <div className="grid grid-cols-2 gap-3 text-sm">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                                     <div><span className="text-gray-500">Name:</span> <span className="font-medium ml-1">{client.full_name}</span></div>
                                     {client.national_id && <div><span className="text-gray-500">ID:</span> <span className="font-mono ml-1">{client.national_id}</span></div>}
                                     {client.phone && <div className="flex items-center gap-1"><Phone size={12} className="text-gray-400" /> {client.phone}</div>}
@@ -367,8 +367,8 @@ export function CaseDetail() {
                                 <p className="text-gray-400 text-sm mt-1">Upload a document using the button above</p>
                             </div>
                         ) : (
-                            <div className="bg-white rounded-xl border shadow-sm overflow-hidden">
-                                <table className="w-full">
+                            <div className="bg-white rounded-xl border shadow-sm overflow-x-auto">
+                                <table className="w-full min-w-[600px]">
                                     <thead>
                                         <tr className="border-b bg-gray-50/80">
                                             <th className="text-left text-xs font-semibold uppercase text-gray-500 px-4 py-3 tracking-wider">Name</th>

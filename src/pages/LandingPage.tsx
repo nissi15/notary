@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import heroIllustration from '../assets/hero-illustration.png';
@@ -6,6 +6,8 @@ import './LandingPage.css';
 
 export function LandingPage() {
     const { t } = useTranslation();
+    const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
     useEffect(() => {
         document.body.style.background = '#F5F5F0';
         return () => {
@@ -22,12 +24,27 @@ export function LandingPage() {
   {/* ── NAV ──────────────────────────────────────── */}
   <nav aria-label="Main navigation">
     <Link to="/" className="nav-logo" aria-label="Notare home">Notare</Link>
-    <ul className="nav-links" role="list">
-      <li><a href="#features">{t('landing.features')}</a></li>
-      <li><a href="#pricing">{t('landing.pricing')}</a></li>
-      <li><Link to="/login" className="nav-login">{t('landing.logIn')}</Link></li>
+    <button
+      className="nav-hamburger"
+      onClick={() => setMobileNavOpen(!mobileNavOpen)}
+      aria-label="Toggle navigation menu"
+      aria-expanded={mobileNavOpen}
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        {mobileNavOpen ? (
+          <><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></>
+        ) : (
+          <><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></>
+        )}
+      </svg>
+    </button>
+    <ul className={`nav-links${mobileNavOpen ? ' mobile-open' : ''}`} role="list">
+      <li><a href="#features" onClick={() => setMobileNavOpen(false)}>{t('landing.features')}</a></li>
+      <li><a href="#pricing" onClick={() => setMobileNavOpen(false)}>{t('landing.pricing')}</a></li>
+      <li><Link to="/login" className="nav-login" onClick={() => setMobileNavOpen(false)}>{t('landing.logIn')}</Link></li>
     </ul>
     <Link to="/register" className="nav-cta">{t('landing.getStartedFree')}</Link>
+    {mobileNavOpen && <Link to="/register" className="nav-cta-mobile">{t('landing.getStartedFree')}</Link>}
   </nav>
 
   {/* ── HERO ─────────────────────────────────────── */}

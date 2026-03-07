@@ -28,7 +28,7 @@ export function Dashboard() {
     const greeting = hour < 12 ? t('dashboard.goodMorning') : hour < 18 ? t('dashboard.goodAfternoon') : t('dashboard.goodEvening');
 
     return (
-        <div className="p-8 max-w-7xl mx-auto space-y-8">
+        <div className="p-4 sm:p-8 max-w-7xl mx-auto space-y-8">
             {/* Header Section */}
             <motion.div
                 initial={{ opacity: 0, y: -20 }}
