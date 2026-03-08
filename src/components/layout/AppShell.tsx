@@ -5,18 +5,20 @@ import { Link, useLocation } from 'react-router-dom';
 import { cn } from '../../lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const NAV_ITEMS = [
-    { label: 'Dashboard', icon: LayoutDashboard, href: '/dashboard' },
-    { label: 'Cases', icon: FolderOpen, href: '/cases' },
-    { label: 'Clients', icon: Users, href: '/clients' },
-    { label: 'Templates', icon: FileText, href: '/templates' },
-    { label: 'Billing', icon: CreditCard, href: '/billing' },
-    { label: 'Reports', icon: BarChart2, href: '/reports' },
-    { label: 'Settings', icon: Settings, href: '/settings' },
+    { key: 'dashboard', icon: LayoutDashboard, href: '/dashboard' },
+    { key: 'cases', icon: FolderOpen, href: '/cases' },
+    { key: 'clients', icon: Users, href: '/clients' },
+    { key: 'templates', icon: FileText, href: '/templates' },
+    { key: 'billing', icon: CreditCard, href: '/billing' },
+    { key: 'reports', icon: BarChart2, href: '/reports' },
+    { key: 'settings', icon: Settings, href: '/settings' },
 ];
 
 export function AppShell() {
+    const { t } = useTranslation();
     const { profile, logout } = useAuthStore();
     const location = useLocation();
     const [mobileOpen, setMobileOpen] = useState(false);
@@ -33,10 +35,11 @@ export function AppShell() {
 
             {/* Sidebar */}
             <AnimatePresence>
-                {(mobileOpen || true) && (
+                {(mobileOpen || typeof window === 'undefined' || window.innerWidth >= 1024) && (
                     <motion.aside
                         initial={{ x: -280 }}
                         animate={{ x: 0 }}
+                        exit={{ x: -280 }}
                         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                         className={cn(
                             "w-64 bg-white border-r border-[#E5E7EB] text-gray-800 flex flex-col flex-shrink-0 fixed lg:relative h-screen z-40 shadow-sm",
@@ -51,9 +54,9 @@ export function AppShell() {
                                 transition={{ delay: 0.1 }}
                                 className="text-2xl font-black tracking-wide text-[var(--navy)]"
                             >
-                                NOTARE
+                                {t('app.name')}
                             </motion.h1>
-                            <p className="text-xs text-blue-600 mt-0.5 font-medium">Rwanda Digital Notary</p>
+                            <p className="text-xs text-blue-600 mt-0.5 font-medium">{t('app.tagline')}</p>
                         </div>
 
                         {/* Nav Items */}
@@ -79,7 +82,7 @@ export function AppShell() {
                                             )}
                                         >
                                             <Icon size={20} className={cn("transition-transform duration-200", isActive ? "" : "group-hover:scale-110")} />
-                                            <span className="text-sm">{item.label}</span>
+                                            <span className="text-sm">{t(`nav.${item.key}`)}</span>
                                             {isActive && (
                                                 <motion.div
                                                     layoutId="activeIndicator"
@@ -112,7 +115,7 @@ export function AppShell() {
                                 onClick={() => logout()}
                                 className="flex items-center gap-2 text-sm text-gray-500 hover:text-red-600 font-semibold w-full px-2 py-1.5 rounded-md hover:bg-red-50 transition-colors"
                             >
-                                <LogOut size={16} /> Sign Out
+                                <LogOut size={16} /> {t('nav.signOut')}
                             </button>
                         </motion.div>
                     </motion.aside>

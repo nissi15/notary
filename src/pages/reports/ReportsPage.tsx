@@ -1,26 +1,43 @@
 import { useState, useEffect } from 'react';
-import { useReports } from '../../hooks/useReports';
 import { formatRWF } from '../../lib/formatters';
 import { SERVICE_LABELS, STATUS_LABELS } from '../../components/cases/CaseStatusBadge';
 import {
     BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
-    PieChart, Pie, Cell, LineChart, Line
+    PieChart, Pie, Cell
 } from 'recharts';
-import { Timestamp } from 'lucide-react';
-import { Download, Calendar, TrendingUp, AlertCircle, Briefcase, FileText } from 'lucide-react';
+import { Download, TrendingUp, AlertCircle, Briefcase, FileText } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { supabase } from '../../lib/supabase';
+import { useAuthStore } from '../../stores/authStore';
 
 const COLORS = ['#1D4ED8', '#0D9488', '#D97706', '#15803D', '#6366F1', '#EC4899', '#8B5CF6', '#14B8A6'];
 
-export function ReportsPage() {
-    const { getRevenueReport, getCaseSummaryReport, exportToCSV, downloadCSV } = useReports();
+interface MonthlyTrendItem { month: string; revenue: number }
+interface ServiceRevenueItem { service_type: string; total: number }
+interface RevenueReport {
+    totalRevenue: number;
+    totalCollected: number;
+    outstanding: number;
+    monthlyTrend: MonthlyTrendItem[];
+    byServiceType: ServiceRevenueItem[];
+}
+interface CaseSummaryItem {
+    reference: string;
+    client_name: string;
+    service_type: string;
+    status: string;
+    fee_total: number;
+    paid: boolean;
+}
 
-    const [dateRange, setDateRange] = useState('year'); // 'month', 'quarter', 'year', 'all'
+export function ReportsPage() {
+    const { notary } = useAuthStore();
+
+    const [dateRange, setDateRange] = useState('year');
     const [loading, setLoading] = useState(true);
 
     // Data states
-    const [revenueData, setRevenueData] = useState<any>(null);
-    const [caseData, setCaseData] = useState<any[]>([]);
+    const [caseData, setCaseData] = useState<CaseSummaryItem[]>([]);
 
     // Calculated stats
     const [stats, setStats] = useState({
@@ -42,54 +59,89 @@ export function ReportsPage() {
     }, [dateRange]);
 
     const fetchReports = async () => {
+        if (!notary) return;
         setLoading(true);
 
-        // Calculate date ranges
         const end = new Date();
         let start = new Date();
 
         if (dateRange === 'month') start.setMonth(start.getMonth() - 1);
         else if (dateRange === 'quarter') start.setMonth(start.getMonth() - 3);
         else if (dateRange === 'year') start.setFullYear(start.getFullYear() - 1);
-        else start = new Date('2000-01-01'); // all time
+        else start = new Date('2000-01-01');
 
         const dateFrom = start.toISOString();
         const dateTo = end.toISOString();
 
         try {
-            const [rev, cases] = await Promise.all([
-                getRevenueReport(dateFrom, dateTo),
-                getCaseSummaryReport(dateFrom, dateTo)
-            ]);
+            // Fetch fees with case data
+            const { data: fees } = await supabase
+                .from('fees')
+                .select('*, cases!inner(reference, client_id, service_type, status, created_at, clients!cases_client_id_fkey(full_name))')
+                .eq('notary_id', notary.id)
+                .gte('created_at', dateFrom)
+                .lte('created_at', dateTo);
 
-            setRevenueData(rev);
+            const allFees = (fees ?? []) as any[];
+
+            // Build revenue report
+            const totalRevenue = allFees.reduce((sum: number, f: any) => sum + (f.total_amount ?? 0), 0);
+            const totalCollected = allFees.filter((f: any) => f.paid).reduce((sum: number, f: any) => sum + (f.total_amount ?? 0), 0);
+            const outstanding = totalRevenue - totalCollected;
+
+            // Monthly trend
+            const monthMap: Record<string, number> = {};
+            allFees.forEach((f: any) => {
+                const d = new Date(f.created_at);
+                const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+                monthMap[key] = (monthMap[key] ?? 0) + (f.total_amount ?? 0);
+            });
+            const monthlyTrend = Object.entries(monthMap)
+                .sort(([a], [b]) => a.localeCompare(b))
+                .map(([month, revenue]) => ({ month, revenue }));
+
+            // Revenue by service
+            const serviceMap: Record<string, number> = {};
+            allFees.forEach((f: any) => {
+                const st = f.cases?.service_type ?? 'autre';
+                serviceMap[st] = (serviceMap[st] ?? 0) + (f.total_amount ?? 0);
+            });
+            const byServiceType = Object.entries(serviceMap).map(([service_type, total]) => ({ service_type, total }));
+
+            const rev: RevenueReport = { totalRevenue, totalCollected, outstanding, monthlyTrend, byServiceType };
+
+            // Build case summary
+            const cases: CaseSummaryItem[] = allFees.map((f: any) => ({
+                reference: f.cases?.reference ?? '',
+                client_name: f.cases?.clients?.full_name ?? '',
+                service_type: f.cases?.service_type ?? '',
+                status: f.cases?.status ?? '',
+                fee_total: f.total_amount ?? 0,
+                paid: f.paid ?? false,
+            }));
+
             setCaseData(cases);
 
-            // Structure data for Recharts
-
             // 1. Monthly Revenue Trend
-            const formattedMonthly = rev.monthlyTrend.map(m => {
+            const formattedMonthly = rev.monthlyTrend.map((m: MonthlyTrendItem) => {
                 const [year, month] = m.month.split('-');
                 const monthName = new Date(parseInt(year), parseInt(month) - 1).toLocaleString('fr', { month: 'short' });
-                return {
-                    name: `${monthName} ${year}`,
-                    revenue: m.revenue
-                };
+                return { name: `${monthName} ${year}`, revenue: m.revenue };
             });
             setMonthlyData(formattedMonthly);
 
             // 2. Revenue by Service
-            const formattedService = rev.byServiceType.map(s => ({
+            const formattedService = rev.byServiceType.map((s: ServiceRevenueItem) => ({
                 name: SERVICE_LABELS[s.service_type] || s.service_type,
                 value: s.total
-            })).sort((a, b) => b.value - a.value); // Sort descending
+            })).sort((a: { value: number }, b: { value: number }) => b.value - a.value);
             setServiceData(formattedService);
 
             // 3. Cases by Status
             const statusCounts: Record<string, number> = {};
             let active = 0, completed = 0;
 
-            cases.forEach(c => {
+            cases.forEach((c: CaseSummaryItem) => {
                 const label = STATUS_LABELS[c.status as keyof typeof STATUS_LABELS] || c.status;
                 statusCounts[label] = (statusCounts[label] || 0) + 1;
 
@@ -103,7 +155,6 @@ export function ReportsPage() {
             }));
             setStatusData(formattedStatus);
 
-            // Set top-level stats
             setStats({
                 totalRevenue: rev.totalRevenue,
                 collected: rev.totalCollected,
@@ -121,25 +172,27 @@ export function ReportsPage() {
     };
 
     const handleExport = () => {
-        // Export Case Summary
-        const headers = [
-            { key: 'reference', label: 'Réf.' },
-            { key: 'client_name', label: 'Client' },
-            { key: 'service_type', label: 'Acte' },
-            { key: 'status', label: 'Statut' },
-            { key: 'fee_total', label: 'Frais (RWF)' },
-            { key: 'paid', label: 'Payé' }
-        ];
+        if (!caseData.length) return;
+        const headers = ['Réf.', 'Client', 'Acte', 'Statut', 'Frais (RWF)', 'Payé'];
 
-        const csvRows = caseData.map(c => ({
-            ...c,
-            service_type: SERVICE_LABELS[c.service_type as keyof typeof SERVICE_LABELS] || c.service_type,
-            status: STATUS_LABELS[c.status as keyof typeof STATUS_LABELS] || c.status,
-            paid: c.paid ? 'Oui' : 'Non'
-        }));
+        const csvRows = caseData.map(c => [
+            c.reference,
+            `"${(c.client_name ?? '').replace(/"/g, '""')}"`,
+            SERVICE_LABELS[c.service_type as keyof typeof SERVICE_LABELS] || c.service_type,
+            STATUS_LABELS[c.status as keyof typeof STATUS_LABELS] || c.status,
+            String(c.fee_total),
+            c.paid ? 'Oui' : 'Non'
+        ]);
 
-        const csv = exportToCSV(csvRows, headers);
-        downloadCSV(csv, `notare_rapport_${dateRange}_${new Date().toISOString().split('T')[0]}.csv`);
+        const csvContent = [headers.join(','), ...csvRows.map(r => r.join(','))].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', `notare_rapport_${dateRange}_${new Date().toISOString().split('T')[0]}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
     };
 
     const CustomTooltip = ({ active, payload, label }: any) => {
@@ -280,7 +333,7 @@ export function ReportsPage() {
                                                 paddingAngle={2}
                                                 dataKey="value"
                                             >
-                                                {serviceData.map((entry, index) => (
+                                                {serviceData.map((_entry, index) => (
                                                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                                                 ))}
                                             </Pie>

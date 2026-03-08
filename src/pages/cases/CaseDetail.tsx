@@ -77,7 +77,7 @@ export function CaseDetail() {
 
         const { error } = await supabase
             .from('cases')
-            .update({ status: targetStatus, updated_at: new Date().toISOString() })
+            .update({ status: targetStatus as any, updated_at: new Date().toISOString() })
             .eq('id', caseData.id);
 
         if (!error) {
@@ -110,6 +110,18 @@ export function CaseDetail() {
     const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (!file || !notary || !caseData) return;
+
+        const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+        if (file.size > MAX_FILE_SIZE) {
+            alert('File size must be under 10 MB.');
+            return;
+        }
+
+        const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+        if (!allowedTypes.includes(file.type)) {
+            alert('Only PDF, JPEG, PNG, and DOCX files are allowed.');
+            return;
+        }
 
         const filePath = `${notary.id}/${caseData.id}/${Date.now()}_${file.name}`;
         const { error: uploadError } = await supabase.storage.from('documents').upload(filePath, file);
@@ -180,7 +192,7 @@ export function CaseDetail() {
     const checklistDone = checklist.filter((i: any) => i.checked).length;
 
     return (
-        <div className="p-8">
+        <div className="p-4 sm:p-8">
             <button onClick={() => navigate('/cases')} className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 mb-4 transition-colors">
                 <ArrowLeft size={16} /> Back to cases
             </button>
@@ -266,7 +278,7 @@ export function CaseDetail() {
                         <motion.div whileHover={{ y: -2 }} className="bg-white rounded-xl border p-5 hover:shadow-md transition-shadow">
                             <h3 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-1.5"><User size={16} /> Client</h3>
                             {client && (
-                                <div className="grid grid-cols-2 gap-3 text-sm">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                                     <div><span className="text-gray-500">Name:</span> <span className="font-medium ml-1">{client.full_name}</span></div>
                                     {client.national_id && <div><span className="text-gray-500">ID:</span> <span className="font-mono ml-1">{client.national_id}</span></div>}
                                     {client.phone && <div className="flex items-center gap-1"><Phone size={12} className="text-gray-400" /> {client.phone}</div>}
@@ -355,8 +367,8 @@ export function CaseDetail() {
                                 <p className="text-gray-400 text-sm mt-1">Upload a document using the button above</p>
                             </div>
                         ) : (
-                            <div className="bg-white rounded-xl border shadow-sm overflow-hidden">
-                                <table className="w-full">
+                            <div className="bg-white rounded-xl border shadow-sm overflow-x-auto">
+                                <table className="w-full min-w-[600px]">
                                     <thead>
                                         <tr className="border-b bg-gray-50/80">
                                             <th className="text-left text-xs font-semibold uppercase text-gray-500 px-4 py-3 tracking-wider">Name</th>
@@ -385,13 +397,14 @@ export function CaseDetail() {
                                                 <td className="px-4 py-3.5 text-sm text-gray-500">{doc.file_size ? `${(doc.file_size / 1024).toFixed(1)}KB` : '—'}</td>
                                                 <td className="px-4 py-3.5 text-sm text-gray-500">{formatDate(doc.created_at)}</td>
                                                 <td className="px-4 py-3.5 flex gap-2">
-                                                    <button className="text-gray-400 hover:text-blue-600 transition-colors" title="Download"><Download size={16} /></button>
+                                                    <button className="text-gray-400 hover:text-blue-600 transition-colors" title="Download" aria-label="Download document"><Download size={16} /></button>
                                                     {isNotary && (
                                                         <>
                                                             <button
                                                                 onClick={() => toggleDocumentFinal(doc.id, doc.is_final)}
                                                                 className={`transition-colors ${doc.is_final ? 'text-blue-600' : 'text-gray-400 hover:text-blue-600'}`}
                                                                 title={doc.is_final ? "Mark as draft" : "Mark as final"}
+                                                                aria-label={doc.is_final ? "Mark as draft" : "Mark as final"}
                                                             >
                                                                 <CheckSquare size={16} />
                                                             </button>
@@ -400,11 +413,12 @@ export function CaseDetail() {
                                                                     onClick={() => markDocumentSigned(doc.id)}
                                                                     className="text-gray-400 hover:text-green-600 transition-colors"
                                                                     title="Mark as signed"
+                                                                    aria-label="Mark as signed"
                                                                 >
                                                                     <FileText size={16} />
                                                                 </button>
                                                             )}
-                                                            <button className="text-gray-400 hover:text-red-600 transition-colors" title="Delete"><Trash2 size={16} /></button>
+                                                            <button className="text-gray-400 hover:text-red-600 transition-colors" title="Delete" aria-label="Delete document"><Trash2 size={16} /></button>
                                                         </>
                                                     )}
                                                 </td>

@@ -3,8 +3,10 @@ import { supabase } from '../../lib/supabase';
 import { useAuthStore } from '../../stores/authStore';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 export function Login() {
+    const { t } = useTranslation();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -23,7 +25,7 @@ export function Login() {
         });
 
         if (authError) {
-            setError(authError.message);
+            setError(t('auth.invalidCredentials'));
             setLoading(false);
         } else {
             await fetchSession();
@@ -40,10 +42,10 @@ export function Login() {
                 className="sm:mx-auto sm:w-full sm:max-w-md"
             >
                 <h2 className="text-center text-4xl font-black tracking-tight text-[var(--navy)]">
-                    NOTARE
+                    {t('app.name')}
                 </h2>
                 <p className="mt-2 text-center text-sm text-gray-500">
-                    Sign in to your notary office
+                    {t('auth.signInTitle')}
                 </p>
             </motion.div>
 
@@ -66,24 +68,24 @@ export function Login() {
                         )}
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">{t('auth.email')}</label>
                             <input
                                 type="email"
                                 required
                                 className="block w-full rounded-lg border-gray-200 shadow-sm p-2.5 border text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-shadow"
-                                placeholder="you@office.com"
+                                placeholder={t('auth.emailPlaceholder')}
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">{t('auth.password')}</label>
                             <input
                                 type="password"
                                 required
                                 className="block w-full rounded-lg border-gray-200 shadow-sm p-2.5 border text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-shadow"
-                                placeholder="••••••••"
+                                placeholder={t('auth.passwordPlaceholder')}
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                             />
@@ -96,12 +98,12 @@ export function Login() {
                             whileTap={{ scale: 0.98 }}
                             className="flex w-full justify-center rounded-lg bg-[var(--blue)] py-2.5 px-4 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 focus:outline-none disabled:opacity-50 transition-colors"
                         >
-                            {loading ? 'Signing in...' : 'Sign In'}
+                            {loading ? t('auth.signingIn') : t('auth.signIn')}
                         </motion.button>
 
                         <div className="text-sm text-center pt-2">
                             <Link to="/register" className="text-blue-600 hover:text-blue-500 font-medium">
-                                Create a Notary Account →
+                                {t('auth.createAccount')}
                             </Link>
                         </div>
                     </form>
